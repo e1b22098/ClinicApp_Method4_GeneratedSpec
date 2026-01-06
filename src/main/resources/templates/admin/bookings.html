@@ -37,7 +37,7 @@
         <div class="card shadow">
             <div class="card-body">
                 <h5 class="card-title mb-3" th:if="${selectedDate}">
-                    予約状況: <span th:text="${#temporals.format(selectedDate, 'yyyy年MM月dd日', 'ja', 'JP')}"></span>
+                    予約状況: <span th:text="${#temporals.format(selectedDate, 'yyyy年MM月dd日')}"></span>
                 </h5>
                 <div th:if="${bookings == null || bookings.isEmpty()}" class="text-center py-5">
                     <p class="text-muted">この日の予約はありません</p>
@@ -62,7 +62,7 @@
                                     <span th:if="${booking.status == '予約済'}" class="badge bg-success" th:text="${booking.status}"></span>
                                     <span th:if="${booking.status == 'キャンセル'}" class="badge bg-secondary" th:text="${booking.status}"></span>
                                 </td>
-                                <td th:text="${#temporals.format(booking.createdAt, 'yyyy-MM-dd HH:mm', 'ja', 'JP')}"></td>
+                                <td th:text="${booking.createdAt != null ? #temporals.format(booking.createdAt, 'yyyy-MM-dd HH:mm') : ''}"></td>
                             </tr>
                         </tbody>
                     </table>
