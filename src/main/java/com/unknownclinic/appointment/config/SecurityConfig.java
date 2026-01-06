@@ -49,11 +49,6 @@ public class SecurityConfig {
                 .defaultSuccessUrl("/patient/home", true)
                 .failureUrl("/patient/login?error=true")
                 .permitAll()
-            )
-            .logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/")
-                .permitAll()
             );
 
         return http.build();
@@ -89,8 +84,18 @@ public class SecurityConfig {
     public SecurityFilterChain publicSecurityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/css/**", "/js/**", "/images/**", "/generate-hash").permitAll()
+                .requestMatchers("/", "/css/**", "/js/**", "/images/**", "/generate-hash", "/logout").permitAll()
                 .anyRequest().permitAll()
+            )
+            .logout(logout -> logout
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/")
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+                .permitAll()
+            )
+            .csrf(csrf -> csrf
+                .ignoringRequestMatchers("/logout")
             );
 
         return http.build();

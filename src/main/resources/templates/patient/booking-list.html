@@ -12,7 +12,10 @@
             <a class="navbar-brand" href="/">診療予約管理システム</a>
             <div class="navbar-nav ms-auto">
                 <a class="nav-link text-white" href="/patient/home">ホーム</a>
-                <a class="nav-link text-white" href="/logout">ログアウト</a>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <button type="submit" class="nav-link text-white border-0 bg-transparent" style="cursor: pointer;">ログアウト</button>
+                </form>
             </div>
         </div>
     </nav>
@@ -48,7 +51,7 @@
                         <tbody>
                             <tr th:each="booking : ${bookings}">
                                 <td th:text="${booking.bookingId}"></td>
-                                <td th:text="${#temporals.format(booking.bookingDate, 'yyyy年MM月dd日', 'ja', 'JP')}"></td>
+                                <td th:text="${#temporals.format(booking.bookingDate, 'yyyy年MM月dd日')}"></td>
                                 <td th:text="${booking.timeSlot}"></td>
                                 <td>
                                     <span th:if="${booking.status == '予約済'}" class="badge bg-success" th:text="${booking.status}"></span>
