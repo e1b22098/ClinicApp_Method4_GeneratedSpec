@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.unknownclinic.appointment.mapper.PatientMapper">
+
+    <resultMap id="PatientResultMap" type="com.unknownclinic.appointment.entity.Patient">
+        <id property="patientId" column="patient_id"/>
+        <result property="cardNumber" column="card_number"/>
+        <result property="name" column="name"/>
+        <result property="birthDate" column="birth_date"/>
+        <result property="phone" column="phone"/>
+        <result property="password" column="password"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findByCardNumber" resultMap="PatientResultMap">
+        SELECT patient_id, card_number, name, birth_date, phone, password, created_at
+        FROM patients
+        WHERE card_number = #{cardNumber}
+    </select>
+
+    <select id="findById" resultMap="PatientResultMap">
+        SELECT patient_id, card_number, name, birth_date, phone, password, created_at
+        FROM patients
+        WHERE patient_id = #{patientId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="patientId">
+        INSERT INTO patients (card_number, name, birth_date, phone, password, created_at)
+        VALUES (#{cardNumber}, #{name}, #{birthDate}, #{phone}, #{password}, NOW())
+    </insert>
+
+    <update id="updatePassword">
+        UPDATE patients
+        SET password = #{password}
+        WHERE patient_id = #{patientId}
+    </update>
+
+    <select id="existsByCardNumber" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM patients
+        WHERE card_number = #{cardNumber}
+    </select>
+
+</mapper>
+

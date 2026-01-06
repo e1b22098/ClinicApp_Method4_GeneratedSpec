@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.unknownclinic.appointment.mapper.AdminMapper">
+
+    <resultMap id="AdminResultMap" type="com.unknownclinic.appointment.entity.Admin">
+        <id property="adminId" column="admin_id"/>
+        <result property="adminIdString" column="admin_id_string"/>
+        <result property="password" column="password"/>
+    </resultMap>
+
+    <select id="findByAdminId" resultMap="AdminResultMap">
+        SELECT admin_id, admin_id_string, password
+        FROM admins
+        WHERE admin_id_string = #{adminId}
+    </select>
+
+</mapper>
+
